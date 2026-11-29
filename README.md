@@ -70,6 +70,8 @@ kafka-healthcare-etl/
 
 ```bash
 docker-compose up -d
+docker start minio
+docker compose exec kafka-broker-1 /opt/kafka/bin/kafka-topics.sh --create --topic raw_patients --partitions 4 --replication-factor 3 --bootstrap-server kafka-broker-1:29092
 ```
 
 - **Kafka Brokers:** `localhost:9092`, `localhost:9093`, `localhost:9094`
